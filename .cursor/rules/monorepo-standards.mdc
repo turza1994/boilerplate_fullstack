@@ -1,0 +1,73 @@
+---
+description: Core fullstack monorepo standards from AGENTS.md
+alwaysApply: true
+---
+
+# Fullstack Monorepo Standards
+
+## Monorepo Architecture
+
+- Use the existing structure: root → `packages/frontend` (Next.js 16) and `packages/backend` (Express.js), plus `scripts` and `docs`.
+- Treat the root as the place for shared tooling, scripts, and documentation, not app logic.
+- Keep frontend and backend deployable independently, but coordinated via shared contracts and environment.
+
+## Development Workflow
+
+- Prefer root commands:
+  - `npm run install:all`, `npm run dev`, `npm run build`, `npm run start`.
+  - `npm run lint`, `npm run lint:fix`, `npm run test`, `npm run format`.
+- For database work use backend scripts only: `npm run migrate`, `npm run migrate:generate`, `npm run studio`.
+- Always verify frontend ↔ backend communication after changes that touch APIs, auth, or database.
+
+## Cross-Package Coordination
+
+- Maintain synchronized API contracts between frontend and backend.
+- Ensure both packages use the same authentication model (JWT access token + HttpOnly refresh cookie).
+- When changing database schema or auth logic, update:
+  - Backend types, services, repositories, migrations.
+  - Frontend types, API client usage, and UI flows.
+
+## Code Quality & TypeScript
+
+- Use strict TypeScript in both packages; avoid `any` unless absolutely unavoidable and documented.
+- Follow existing import patterns:
+  - Frontend: React-first imports, then hooks/libs, then local modules (with `@/` aliases).
+  - Backend: Core libs (`express`, `zod`, etc.) then local utilities (`logger`, `db`, etc.).
+- Respect naming conventions:
+  - Frontend: components `PascalCase.tsx`, utilities/types `camelCase.ts`, pages `page.tsx`.
+  - Backend: files `camelCase.ts`, functions `camelCase`, types `PascalCase`, constants `SCREAMING_SNAKE_CASE`.
+
+## Security & Validation
+
+- Authentication:
+  - JWT access tokens with short TTL and HttpOnly refresh cookies.
+  - Never log secrets, passwords, or tokens.
+- Validation:
+  - Frontend: use React Hook Form + Zod schemas for forms.
+  - Backend: validate all inputs with Zod at the edge (routes/controllers).
+- API Security:
+  - Keep CORS restricted to `http://localhost:3000` (or configured frontend origins).
+  - Use Drizzle ORM for DB access; never build raw SQL strings unless absolutely necessary.
+
+## Database & Migrations
+
+- Use Drizzle models and migrations as the single source of truth.
+- Prefer atomic queries (e.g. `UPDATE ... RETURNING`) and transactions for multi-step operations.
+- Keep DB access inside repository layers; services/controllers must not talk to the DB directly.
+
+## Testing & Error Handling
+
+- Aim to cover:
+  - Backend: unit tests for pure logic, integration tests for routes and DB interactions.
+  - Frontend: component and integration tests for important flows (auth, critical forms).
+- Error handling:
+  - Backend: services may throw; use a global error handler and never expose raw stack traces.
+  - Frontend: surface user-friendly messages and avoid leaking implementation details.
+
+## Absolute Prohibitions
+
+- Do not modify `node_modules` directly.
+- Do not commit `.env` files or other secrets.
+- Do not break API contracts without updating both frontend and backend callers.
+- Do not bypass cross-package testing when changing APIs, auth, or database behavior.
+

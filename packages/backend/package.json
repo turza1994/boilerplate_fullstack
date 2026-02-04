@@ -1,7 +1,7 @@
 {
-  "name": "backend",
+  "name": "node-express-api",
   "version": "1.0.0",
-  "description": "Express.js API backend",
+  "description": "Production-grade Node.js Express API boilerplate",
   "main": "dist/server.js",
   "type": "module",
   "scripts": {
@@ -19,10 +19,11 @@
     "format:check": "prettier --check \"src/**/*.ts\""
   },
   "keywords": [
+    "node",
     "express",
     "typescript",
     "api",
-    "backend"
+    "boilerplate"
   ],
   "author": "",
   "license": "MIT",
