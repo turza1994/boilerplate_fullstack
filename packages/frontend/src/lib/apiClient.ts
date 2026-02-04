@@ -87,8 +87,8 @@ class ApiClient {
 
       if (response.ok) {
         const data: ApiResponse<RefreshTokenResponse> = await response.json();
-        if (data.success && data.data?.data?.accessToken) {
-          setAccessToken(data.data.data.accessToken);
+        if (data.success && data.data?.accessToken) {
+          setAccessToken(data.data.accessToken);
           // Extract CSRF token if present in response
           extractCSRFFromResponse(response);
           return true;

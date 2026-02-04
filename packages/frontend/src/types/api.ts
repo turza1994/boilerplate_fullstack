@@ -16,23 +16,23 @@ export interface SignupRequest {
 }
 
 export interface LoginResponse {
-  data: {
-    user: {
-      id: string;
-      email: string;
-    };
-    accessToken: string;
+  user: {
+    id: string;
+    email: string;
+    role: string;
+    createdAt: string;
   };
+  accessToken: string;
 }
 
 export interface SignupResponse {
-  data: {
-    user: {
-      id: string;
-      email: string;
-    };
-    accessToken: string;
+  user: {
+    id: string;
+    email: string;
+    role: string;
+    createdAt: string;
   };
+  accessToken: string;
 }
 
 export interface RefreshTokenRequest {
@@ -40,14 +40,14 @@ export interface RefreshTokenRequest {
 }
 
 export interface RefreshTokenResponse {
-  data: {
-    accessToken: string;
-  };
+  accessToken: string;
 }
 
 export interface User {
   id: string;
   email: string;
+  role: string;
+  createdAt: string;
 }
 
 export interface SampleItem {

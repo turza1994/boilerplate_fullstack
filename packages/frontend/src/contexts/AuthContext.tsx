@@ -87,7 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const response = await apiClient.login({ email, password });
       
       if (response.success && response.data) {
-        const { user, accessToken } = response.data.data;
+        const { user, accessToken } = response.data;
         
         // Store access token
         setAccessToken(accessToken);
